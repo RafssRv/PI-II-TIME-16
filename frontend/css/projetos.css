@@ -1,0 +1,326 @@
+/*
+Autor: Priscila Amorim - RA: 24787350
+Tela: Projetos
+
+Descrição: 
+Apresentação dos projetos em cartões com nome, descrição e integrantes da equipe. O arquivo também estiliza
+o campo de busca e a navegação lateral, reorganizando esses elementos para a consulta em celulares e computadores
+*/
+
+/* Guarda as cores usadas nos elementos da página */
+:root {
+    --cor-primaria: #7C3AED;
+    --cor-primaria-hover: #6D28D9;
+    --cor-primaria-clara: #EDE9FE;
+    --cinza-fundo: #F3F4F6;
+    --cinza-card: #FFFFFF;
+    --cinza-borda: #E5E7EB;
+    --texto-principal: #111827;
+    --texto-secundario: #6B7280;
+}
+
+/* Ajusta os tamanhos e remove margens e espaçamentos padrão */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Esconde os elementos marcados como ocultos */
+[hidden] {
+    display: none !important;
+}
+
+/* Define a fonte, as cores e o espaçamento do texto da página */
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--cinza-fundo);
+    color: var(--texto-principal);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Define a aparência e mantém o menu lateral fixo */
+.sidebar {
+    background: #FFFFFF;
+    border-right: 1px solid var(--cinza-borda);
+    min-height: 100vh;
+    padding: 24px 0;
+    position: fixed;
+    width: 240px;
+}
+
+/* Ajusta o espaço e a borda da área de identificação do usuário */
+.sidebar-logo {
+    padding: 0 24px 24px;
+    border-bottom: 1px solid var(--cinza-borda);
+    margin-bottom: 16px;
+}
+
+/* Destaca o nome do sistema no menu lateral */
+.sidebar-logo h4 {
+    color: var(--cor-primaria);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+/* Mantém o botão Sair com a aparência dos demais itens do menu */
+.sidebar-menu .btn-sair {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Organiza os links e o botão Sair com o mesmo espaçamento */
+.sidebar-menu a,
+.sidebar-menu .btn-sair {
+    display: flex;
+    align-items: center;
+    padding: 10px 24px;
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.15s;
+}
+
+/* Altera as cores dos itens ao passar o mouse ou focar no botão Sair */
+.sidebar-menu a:hover,
+.sidebar-menu .btn-sair:hover,
+.sidebar-menu .btn-sair:focus-visible {
+    background: var(--cinza-fundo);
+    color: var(--texto-principal);
+}
+
+/* Destaca a página aberta no menu lateral */
+.sidebar-menu a.active {
+    background: var(--cor-primaria-clara);
+    color: var(--cor-primaria);
+    border-right: 3px solid var(--cor-primaria);
+}
+
+/* Destaca o link para cadastrar uma demanda */
+.sidebar-menu .link-nova {
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+/* Define a aparência do botão principal */
+.btn-primary-custom {
+  background: var(--cor-primaria);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  line-height: 1.5;
+  font-weight: 500;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+
+/* Escurece o botão principal quando o mouse passa sobre ele */
+.btn-primary-custom:hover {
+  background: var(--cor-primaria-hover);
+  color: white;
+}
+
+/* Reserva espaço para o menu lateral ao lado do conteúdo */
+main {
+    margin-left: 240px;
+}
+
+/* Centraliza o conteúdo e define sua largura e espaçamento */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+/* Define o espaço abaixo do cabeçalho */
+.page-header {
+    margin-bottom: 24px;
+}
+
+/* Ajusta o tamanho e o espaço do título da página */
+.page-title {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+/* Define a cor do texto abaixo do título */
+.page-header p {
+    color: var(--texto-secundario);
+}
+
+/* Ajusta o destaque e o espaço do nome do campo de pesquisa */
+.busca-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Define a aparência e a largura do campo de pesquisa */
+.campo-busca {
+    width: 100%;
+    max-width: 520px;
+    padding: 11px 14px;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 6px;
+    background: white;
+    font: inherit;
+    margin-bottom: 24px;
+}
+
+/* Destaca o campo de pesquisa quando ele recebe foco */
+.campo-busca:focus {
+    outline: 2px solid var(--cor-primaria-clara);
+    border-color: var(--cor-primaria);
+}
+
+/* Organiza os cartões de projetos em colunas conforme o espaço disponível */
+.projetos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+/* Define o fundo, a borda e o espaço interno dos cartões de projetos */
+.projeto-card {
+    background: var(--cinza-card);
+    border: 1px solid var(--cinza-borda);
+    border-radius: 10px;
+    padding: 22px;
+    min-width: 0;
+}
+
+/* Ajusta o título do projeto e permite a quebra de nomes longos */
+.projeto-card h2 {
+    color: var(--texto-principal);
+    font-size: 18px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Ajusta a cor, o espaço e a quebra do texto da descrição */
+.projeto-descricao {
+    color: var(--texto-secundario);
+    min-height: 42px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* Destaca o título da seção de integrantes */
+.projeto-equipe-titulo {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* Organiza os integrantes da equipe e permite que passem para outra linha */
+.projeto-equipe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Define a aparência do bloco com o nome e o perfil do integrante */
+.membro-equipe {
+    display: inline-flex;
+    flex-direction: column;
+    background: var(--cinza-fundo);
+    border: 1px solid var(--cinza-borda);
+    border-radius: 6px;
+    padding: 7px 10px;
+    max-width: 100%;
+}
+
+/* Destaca o nome do integrante e permite a quebra de textos longos */
+.membro-nome {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Ajusta a cor e o tamanho do perfil do integrante */
+.membro-perfil {
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+/* Define o espaço e as bordas das mensagens informativas e de erro */
+.mensagem-info,
+.mensagem-erro {
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+}
+
+/* Define as cores das mensagens informativas */
+.mensagem-info {
+    background: var(--cor-primaria-clara);
+    color: #5B21B6;
+}
+
+/* Destaca as mensagens de erro em vermelho */
+.mensagem-erro {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* Ajusta o menu e o conteúdo para telas de até 900 pixels */
+@media (max-width: 900px) {
+    
+    /* Coloca o menu acima do conteúdo e ajusta sua largura */
+    .sidebar {
+        position: static;
+        width: 100%;
+        min-height: auto;
+        padding: 16px 0;
+    }
+
+    /* Organiza os links do menu em linhas */
+    .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    /* Distribui o espaço entre os links do menu */
+    .sidebar-menu a {
+        flex: 1 1 130px;
+        padding: 10px 16px;
+    }
+
+    /* Remove o espaço lateral reservado para o menu */
+    main {
+        margin-left: 0;
+    }
+
+    /* Ajusta a largura e o espaçamento do conteúdo */
+    .container {
+        width: 100%;
+        padding: 24px 16px;
+    }
+}
+
+/* Ajusta os cartões e os espaçamentos para telas de até 600 pixels */
+@media (max-width: 600px) {
+    
+    /* Reduz o espaço nas laterais do conteúdo */
+    .container {
+        padding: 20px 12px;
+    }
+
+    /* Exibe os cartões de projetos em uma única coluna */
+    .projetos-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Reduz o espaço interno do cartão de projeto */
+    .projeto-card {
+        padding: 16px;
+    }
+}

@@ -1,0 +1,234 @@
+<!-- 
+Autor: Priscila Amorim - RA: 24787350
+Tela: Projetos e Usuários (Administrador)
+ 
+Descrição: 
+Tela exclusiva do Administrador para cadastrar e desativar projetos, consultar suas equipes e demandas e visualizar os usuários do sistema 
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/administracao.css">
+    <title>Projetos e Usuários</title>
+</head>
+
+<body>
+    <!-- Menu lateral com os dados do usuário e os atalhos do sistema -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h4>DemandasApp</h4>
+
+            <!-- Mostra a saudação e o perfil do usuário conectado -->
+            <p id="saudacaoUsuario">Carregando...</p>
+            <span id="perfilUsuario"></span>
+        </div>
+
+        <!-- Reúne os atalhos para as telas do sistema -->
+        <nav class="sidebar-menu">
+
+            <!-- Atalho para criar uma nova demanda -->
+            <a href="cadastro.html" class="sidebar-logo"><button class="btn-primary-custom">+ Nova Demanda</button></a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="listagemDemandas.html">Demandas</a>
+            
+            <!-- Leva à página de projetos e usuários e destaca a seção atual -->
+            <a href="administracao.html" class="active">Projetos e usuários</a>
+            
+            <!-- Botão que encerra a sessão do usuário -->
+            <button type="button" class="btn-sair" id="btn-sair">Sair</button>
+        </nav>
+    </aside>
+
+    <!-- Conteúdo principal da tela -->
+    <main>
+        <div class="container">
+            
+            <!-- Título da página e botão para abrir o cadastro de projeto -->
+            <div class="page-header">
+                <h1 class="page-title">Projetos e Usuários</h1>
+                <button type="button" class="btn-primary-custom" id="btn-novo-projeto" hidden>+ Novo projeto</button>
+            </div>
+
+            <!-- Espaço para mostrar erros ao carregar ou salvar os dados -->
+            <p id="admin-erro" class="mensagem-erro" role="alert" hidden></p>
+
+            <!-- Espaço para confirmar que uma ação foi concluída -->
+            <p id="admin-sucesso" class="mensagem-sucesso" role="status" hidden></p>
+
+            <!-- Mensagem exibida enquanto os dados são carregados -->
+            <p id="admin-carregando" class="mensagem-info" role="status">Carregando projetos e usuários...</p>
+
+            <!-- Resumo geral: totais exibidos em cartões no topo da página -->
+            <section class="resumo" id="resumo" aria-label="Resumo" hidden>
+                
+                <!-- Quantidade de projetos ativos -->
+                <div class="resumo-item"><span class="resumo-valor" id="resumo-projetos">0</span><span class="resumo-rotulo">Projetos ativos</span></div>
+                
+                <!-- Quantidade de usuários ativos -->
+                <div class="resumo-item"><span class="resumo-valor" id="resumo-usuarios">0</span><span class="resumo-rotulo">Usuários ativos</span></div>
+                
+                <!-- Quantidade de líderes de projeto ativos -->
+                <div class="resumo-item"><span class="resumo-valor" id="resumo-lideres">0</span><span class="resumo-rotulo">Líderes de projeto</span></div>
+                
+                <!-- Quantidade de membros da equipe ativos -->
+                <div class="resumo-item"><span class="resumo-valor" id="resumo-membros">0</span><span class="resumo-rotulo">Membros da equipe</span></div>
+            </section>
+
+            <!-- Área para pesquisar e consultar os projetos -->
+            <section class="content-card" id="card-projetos" hidden>
+                <div class="card-topo">
+                    <h2>Projetos</h2>
+
+                    <!-- Agrupa os filtros da tabela de projetos -->
+                    <div class="filtros-projetos">
+
+                        <!-- Filtra os projetos pela situação -->
+                        <select id="filtro-situacao-projeto" class="form-select-custom" aria-label="Filtrar projetos por situação">
+                            <option value="todos">Todos os projetos</option>
+                            <option value="ativos">Ativos</option>
+                            <option value="inativos">Inativos</option>
+                        </select>
+
+                        <!-- Campo para pesquisar projetos ou membros da equipe -->
+                        <input type="search" id="busca-projetos" class="form-control-custom" placeholder="Buscar projeto ou membro..." aria-label="Buscar projeto ou membro">
+                    </div>
+                </div>
+
+                <!-- Permite rolar a tabela em telas menores -->
+                <div class="tabela-rolagem">
+                    <table class="table-custom" id="tabela-projetos">
+                        <thead>
+
+                            <!-- Identifica as informações e ações de cada projeto -->
+                            <tr>
+                                <th>Projeto</th>
+                                <th>Descrição</th>
+                                <th>Equipe</th>
+                                <th>Demandas</th>
+                                <th>Situação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <!-- Espaço para mostrar os projetos carregados pelo JavaScript -->
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <!-- Mensagem exibida quando nenhum projeto é encontrado -->
+                <p class="mensagem-info" id="sem-projetos" hidden>Nenhum projeto encontrado.</p>
+            </section>
+
+            <!-- Área para pesquisar e consultar os usuários -->
+            <section class="content-card" id="card-usuarios" hidden>
+                <div class="card-topo">
+                    <h2>Usuários</h2>
+
+                    <!-- Agrupa os filtros da tabela de usuários -->
+                    <div class="filtros-usuarios">
+
+                        <!-- Filtra os usuários pelo perfil -->
+                        <select id="filtro-perfil" class="form-select-custom" aria-label="Filtrar por perfil">
+                            <option value="">Todos os perfis</option>
+                            <option value="ADMIN">Administrador</option>
+                            <option value="LIDER">Líder de Projeto</option>
+                            <option value="MEMBRO">Membro da Equipe</option>
+                        </select>
+
+                        <!-- Campo para pesquisar usuários pelo nome ou e-mail -->
+                        <input type="search" id="busca-usuarios" class="form-control-custom" placeholder="Buscar nome ou e-mail..." aria-label="Buscar nome ou e-mail">
+                    </div>
+                </div>
+
+                <!-- Permite rolar a tabela em telas menores -->
+                <div class="tabela-rolagem">
+                    <table class="table-custom" id="tabela-usuarios">
+                        <thead>
+
+                            <!-- Identifica as informações exibidas para cada usuário -->
+                            <tr>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Perfil</th>
+                                <th>Situação</th>
+                                <th>Projetos</th>
+                            </tr>
+                        </thead>
+
+                        <!-- Espaço para mostrar os usuários carregados pelo JavaScript -->
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <!-- Mensagem exibida quando nenhum usuário é encontrado -->
+                <p class="mensagem-info" id="sem-usuarios" hidden>Nenhum usuário encontrado.</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Janela para cadastrar um novo projeto -->
+    <!-- O projeto é criado como ativo e pode ser desativado depois -->
+    <dialog class="project-dialog" id="dialog-projeto" aria-labelledby="titulo-dialog-projeto">
+        
+        <!-- As mensagens de erro são mostradas junto aos campos -->
+        <!-- Formulário de projeto; administracao.js verifica os dados ao enviá-lo -->
+        <form id="form-projeto" method="dialog" novalidate>
+            <div class="dialog-header">
+                
+                <h2 id="titulo-dialog-projeto">Novo projeto</h2>
+                
+                <!-- Botão que fecha a janela sem salvar -->
+                <button type="button" class="dialog-close" id="fechar-projeto" aria-label="Fechar">×</button>
+            </div>
+
+            <!-- Agrupa o nome do projeto e sua mensagem de erro -->
+            <div class="form-group">
+
+                <!-- Identifica o nome do projeto como obrigatório -->
+                <label for="projeto-nome">Nome do projeto</label>
+
+                <!-- Campo para digitar o nome do projeto, com limite de caracteres -->
+                <input type="text" class="form-control-custom" id="projeto-nome" minlength="2" maxlength="100" required aria-describedby="erro-projeto-nome">
+
+                <!-- Espaço para mostrar erros no nome do projeto -->
+                <div id="erro-projeto-nome" class="erro-campo"></div>
+            </div>
+
+            <!-- Agrupa a descrição do projeto e sua mensagem de erro -->
+            <div class="form-group">
+
+                <!-- Identifica o campo de descrição como opcional -->
+                <label for="projeto-descricao">Descrição (opcional)</label>
+
+                <!-- Campo para descrever o projeto, com limite de caracteres -->
+                <textarea class="form-control-custom" id="projeto-descricao" rows="4" maxlength="1000" aria-describedby="erro-projeto-descricao"></textarea>
+
+                <!-- Espaço para mostrar erros na descrição -->
+                <div id="erro-projeto-descricao" class="erro-campo"></div>
+            </div>
+            
+            <!-- Espaço para mostrar erros gerais no cadastro -->
+            <p class="mensagem-erro" id="projeto-erro" role="alert" hidden></p>
+
+            <!-- Botões para cancelar o cadastro ou criar o projeto -->
+            <div class="dialog-actions">
+                <button type="button" class="btn-secondary-custom" id="cancelar-projeto">Cancelar</button>
+                <button type="submit" class="btn-primary-custom" id="salvar-projeto">Criar projeto</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Carrega as funções de comunicação com o servidor -->
+    <script src="../js/api.js"></script>
+
+    <!-- Carrega os dados da sessão e o controle do menu lateral -->
+    <script src="../js/sessao.js"></script>
+
+    <!-- Carrega os dados e controla as ações da tela de administração -->
+    <script src="../js/administracao.js"></script>
+</body>
+</html>
