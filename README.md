@@ -448,21 +448,37 @@ A resposta esperada é:
 
 ```text
 PI-II-TIME-16/
-├── database/          # Schema e documentação do MySQL
+├── database/
+│   ├── README.md          # Documentação do banco e da API
+│   └── schema.sql         # Criação das tabelas no MySQL
 ├── frontend/
-│   ├── css/           # Estilos das páginas
-│   ├── html/          # Páginas da aplicação
-│   └── js/            # Scripts e comunicação com a API
+│   ├── css/               # Estilos de cada tela (login, dashboard, listagem,
+│   │                      #   cadastro, detalhes, projetos, administração)
+│   ├── html/              # Páginas da aplicação
+│   └── js/                # Scripts de cada tela, mais api.js (chamadas à API),
+│                          #   sessao.js (controle de sessão) e script.js
 ├── src/
-│   ├── app.ts         # Rotas e regras da API
-│   ├── database.ts    # Conexão com o MySQL
-│   ├── holidays.ts    # Consulta de feriados nacionais
-│   ├── seed.ts        # Dados de demonstração
-│   └── server.ts      # Inicialização do servidor
-├── test/              # Testes automatizados
-├── .env.example       # Exemplo de configuração
-├── package.json       # Dependências e comandos
-└── tsconfig.json      # Configuração do TypeScript
+│   ├── app.ts             # Configuração do Express, sessões e registro das rotas
+│   ├── autenticacao.ts    # Middlewares de login e de perfil
+│   ├── database.ts        # Conexão com o MySQL
+│   ├── holidays.ts        # Consulta de feriados nacionais (BrasilAPI)
+│   ├── seed.ts            # Dados de demonstração
+│   ├── server.ts          # Inicialização do servidor
+│   ├── app.js             # Ponte para os testes carregarem app.ts
+│   ├── database.js        # Ponte para os testes carregarem database.ts
+│   ├── holidays.js        # Ponte para os testes carregarem holidays.ts
+│   └── rotas/
+│       ├── login.ts                # Login e logout
+│       ├── usuarios.ts             # Usuários
+│       ├── cadastro-demanda.ts     # Cadastro de demandas, projetos e equipes
+│       ├── listagem-demandas.ts    # Listagem, filtros, busca e ordenação
+│       ├── detalhes-comentarios.ts # Detalhes, edição, status, comentários e histórico
+│       └── dashboard.ts            # Indicadores do dashboard
+├── test/                  # Testes automatizados (app, banco, feriados,
+│                          #   login/usuários e integração com MySQL)
+├── .env.example           # Exemplo de configuração
+├── package.json           # Dependências e comandos
+└── tsconfig.json          # Configuração do TypeScript
 ```
 
 ## Problemas comuns
